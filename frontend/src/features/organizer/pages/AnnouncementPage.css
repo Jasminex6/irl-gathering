@@ -1,0 +1,16 @@
+/* Shared error banner used by the add/edit announcement wrappers. */
+
+.announcement-page__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border: 1px solid rgba(179, 38, 30, 0.24);
+  border-left: 4px solid var(--org-danger);
+  border-radius: var(--org-radius-sm);
+  background: var(--org-danger-bg);
+  color: #8d1b14;
+  font-size: 13px;
+  line-height: 1.5;
+}

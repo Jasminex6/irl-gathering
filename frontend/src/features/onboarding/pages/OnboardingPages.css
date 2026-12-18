@@ -1,0 +1,436 @@
+/* Glass-themed styles for onboarding, moderator review, and restricted screens
+ * rendered inside AuthLayout (.auth-root / .auth-glass). */
+
+@media (min-width: 1080px) {
+  .auth-root:has(.auth-interests) {
+    --auth-pw: 520px;
+  }
+}
+
+.auth-stack-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.auth-stack-actions + .auth-alert {
+  margin-top: 14px;
+}
+
+/* ---------- Awaiting approval, rejected, restricted ---------- */
+
+.await {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.await__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.await__header .auth-title {
+  font-size: 32px;
+  margin-bottom: 6px;
+}
+
+.await__header .auth-lead {
+  margin-bottom: 0;
+}
+
+.await__badge {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: rgba(250, 247, 240, 0.14);
+  border: 1px solid var(--auth-field-edge);
+  color: var(--auth-cream);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.await__badge--warn {
+  background: rgba(255, 179, 200, 0.16);
+  border-color: rgba(255, 179, 200, 0.55);
+  color: var(--auth-danger);
+}
+
+.await__badge-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(240, 180, 204, 0.45);
+  animation: await-pulse 2.4s ease-out infinite;
+}
+
+@keyframes await-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.await__badge-icon {
+  position: relative;
+  line-height: 1;
+}
+
+.await__body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--auth-ink-soft);
+}
+
+.await__email,
+.await__account {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--auth-ink-soft);
+  word-break: break-word;
+}
+
+.await__account {
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--auth-field-edge);
+  background: var(--auth-field);
+}
+
+.await__pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(202, 108, 149, 0.28);
+  border: 1px solid rgba(240, 180, 204, 0.45);
+  color: var(--auth-cream);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+
+.steps {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.steps__item {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(250, 247, 240, 0.2);
+  background: rgba(250, 247, 240, 0.07);
+}
+
+.steps__item--current {
+  border-color: rgba(240, 180, 204, 0.55);
+  background: rgba(113, 27, 67, 0.28);
+}
+
+.steps__item--done {
+  border-color: rgba(167, 243, 208, 0.35);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.steps__item strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--auth-cream);
+}
+
+.steps__item p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--auth-ink-soft);
+}
+
+.steps__marker {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(250, 247, 240, 0.14);
+  border: 1px solid rgba(250, 247, 240, 0.28);
+  color: var(--auth-cream);
+}
+
+.steps__item--done .steps__marker {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: rgba(167, 243, 208, 0.55);
+  color: #d1fae5;
+}
+
+.steps__item--current .steps__marker {
+  background: var(--auth-plum);
+  border-color: rgba(250, 247, 240, 0.65);
+  color: var(--auth-cream);
+}
+
+/* ---------- Interests onboarding ---------- */
+
+.auth-interests {
+  display: flex;
+  flex-direction: column;
+}
+
+.fun-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.fun-vibe {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--auth-cream);
+}
+
+.fun-surprise {
+  flex-shrink: 0;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--auth-field-edge);
+  background: var(--auth-field);
+  color: var(--auth-cream);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.fun-surprise:hover:not(:disabled) {
+  background: rgba(250, 247, 240, 0.22);
+  border-color: var(--auth-cream);
+}
+
+.fun-surprise:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.fun-progress {
+  height: 7px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: rgba(250, 247, 240, 0.14);
+  overflow: hidden;
+}
+
+.fun-progress__bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--auth-pink), #f7b6d2);
+  transition: width 0.25s ease;
+}
+
+.fun-progress__bar.is-full {
+  background: linear-gradient(90deg, #ca6c95, #fde68a);
+}
+
+.fun-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.interest-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.interest-group legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--auth-ink-soft);
+}
+
+.fun-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fun-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--auth-field-edge);
+  background: var(--auth-field);
+  color: var(--auth-cream);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.fun-chip:hover:not(:disabled) {
+  transform: translateY(-1px) rotate(var(--tilt, 0deg));
+  background: rgba(250, 247, 240, 0.2);
+}
+
+.fun-chip--on {
+  background: var(--auth-plum);
+  border-color: rgba(250, 247, 240, 0.72);
+  box-shadow: 0 6px 18px -8px rgba(20, 8, 16, 0.8);
+}
+
+.fun-chip--on:hover:not(:disabled) {
+  background: var(--auth-plum-hover);
+}
+
+.fun-chip:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.fun-chip__emoji {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.fun-chip__check {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.onb-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(250, 247, 240, 0.2);
+}
+
+.onb-footer__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.onb-footer__count {
+  font-size: 14px;
+  color: var(--auth-ink-soft);
+  white-space: nowrap;
+}
+
+.fun-count {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--auth-cream);
+}
+
+.onb-footer__submit {
+  width: auto;
+  min-width: 156px;
+  padding: 0 24px;
+}
+
+/* ---------- Organization setup logo picker ---------- */
+
+.logo-picker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(250, 247, 240, 0.24);
+  background: rgba(250, 247, 240, 0.08);
+}
+
+.logo-picker__preview {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--auth-field-edge);
+  background: rgba(113, 27, 67, 0.5);
+  color: var(--auth-cream);
+  font-family: var(--auth-serif);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.logo-picker__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.logo-picker__meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.logo-picker__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.logo-picker__btn {
+  width: auto;
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13.5px;
+}
+
+.fun-surprise:focus-visible,
+.fun-chip:focus-visible {
+  outline: 3px solid var(--auth-link);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .await__badge-ring,
+  .fun-chip,
+  .fun-progress__bar {
+    animation: none;
+    transition: none;
+  }
+}

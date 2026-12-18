@@ -1,0 +1,55 @@
+import { Outlet } from "react-router-dom";
+
+import GenericSidebar from "../../../shared/components/Sidebar/GenericSidebar";
+import type { NavItem } from "../../../shared/components/Sidebar/sidebar.types";
+import WorkspaceActions from "../../notifications/WorkspaceActions";
+import { useAuth } from "../../auth/hooks/useAuth";
+import {
+  adminNavItems,
+  adminWorkspaceLabel,
+} from "../config/AdminSidebar";
+
+import "../components/admin-ui.css";
+import "./admin-layout.css";
+
+interface AdminLayoutProps {
+  navItems?: NavItem[];
+  workspaceLabel?: string;
+}
+
+function AdminLayout({
+  navItems = adminNavItems,
+  workspaceLabel = adminWorkspaceLabel,
+}: AdminLayoutProps = {}) {
+  const { logout } = useAuth();
+
+  return (
+    <div className="admin-layout">
+      <div className="admin-layout__sidebar">
+        <GenericSidebar
+          navItems={navItems}
+          workspaceLabel={workspaceLabel}
+          onSignOut={() => void logout()}
+          resizable
+        />
+      </div>
+
+      <div className="workspace-header-toolbar student-workspace-toolbar">
+        <WorkspaceActions />
+      </div>
+
+      <div className="admin-main">
+        <main className="admin-content">
+          <Outlet />
+        </main>
+
+        <footer className="admin-footer">
+          <p>IRL - Gathering</p>
+          <em>In real life, together.</em>
+        </footer>
+      </div>
+    </div>
+  );
+}
+
+export default AdminLayout;

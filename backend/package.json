@@ -1,0 +1,66 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/src/index.js",
+  "engines": {
+    "node": ">=22.22.0 <23"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "prisma generate && tsc",
+    "start": "node dist/src/index.js",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:pull": "prisma db pull",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:designate-absolute": "tsx prisma/designate-test-absolute-admin.ts",
+    "test": "node --test test/smoke.test.mjs",
+    "test:notifications:unit": "npm run build && node --test test/notification-feed-unit.test.mjs test/notification-reads-unit.test.mjs",
+    "test:auth:unit": "npm run build && node --test test/auth-unit.test.mjs",
+    "test:auth": "npm run build && node --test test/auth.test.mjs",
+    "test:moderation": "npm run build && node --test test/moderation.test.mjs",
+    "test:memories": "npm run build && node --test test/memories.test.mjs",
+    "test:quests": "npm run build && node --test test/quests.test.mjs",
+    "test:invitations": "npm run build && node --test test/staff-invitations.test.mjs",
+    "test:reporting": "npm run build && node --test test/admin-reporting.test.mjs",
+    "test:announcements": "npm run build && node --test test/announcement-unit.test.mjs test/announcement.test.mjs",
+    "test:deletion": "npm run build && node --test test/absolute-admin.test.mjs test/account-deletion-audit.test.mjs test/deletion-password.test.mjs test/account-deletion-action.test.mjs test/account-deletion-privacy.test.mjs test/deleted-post-visibility.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@neon/config": "^1.14.5",
+    "@neon/env": "^2.1.8",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "^7.10.1",
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^24.19.2",
+    "@types/pg": "^8.23.1",
+    "@types/swagger-ui-express": "^4.1.8",
+    "prisma": "7.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "effect": "3.22.1"
+  }
+}
